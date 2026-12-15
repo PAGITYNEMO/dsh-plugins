@@ -37,9 +37,13 @@ if (-not (Get-Command dsh -ErrorAction SilentlyContinue)) {
 
 if (-not $SkipPythonDependencies) {
     Write-Host '[1/2] Installing Python dependencies (Python 3.11 x64 is recommended)...'
+    $previousErrorAction = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
     & $Python -m pip install --disable-pip-version-check -r (Join-Path $PSScriptRoot 'requirements.txt')
-    if ($LASTEXITCODE -ne 0) {
-        throw "pip exited with code $LASTEXITCODE. Fix the Python environment, or install the packages manually and rerun with -SkipPythonDependencies."
+    $pipExitCode = $LASTEXITCODE
+    $ErrorActionPreference = $previousErrorAction
+    if ($pipExitCode -ne 0) {
+        throw "pip exited with code $pipExitCode. Fix the Python environment, or install the packages manually and rerun with -SkipPythonDependencies."
     }
 }
 else {
@@ -48,9 +52,13 @@ else {
 
 Write-Host "[2/2] Installing and enabling seven plugins in DSH profile '$Profile'..."
 $specs = $repos | ForEach-Object { "github:PAGITYNEMO/$_" }
+$previousErrorAction = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'
 & dsh plugin --profile $Profile add @specs
-if ($LASTEXITCODE -ne 0) {
-    throw "dsh plugin add exited with code $LASTEXITCODE."
+$dshExitCode = $LASTEXITCODE
+$ErrorActionPreference = $previousErrorAction
+if ($dshExitCode -ne 0) {
+    throw "dsh plugin add exited with code $dshExitCode."
 }
 
 Write-Host ''
