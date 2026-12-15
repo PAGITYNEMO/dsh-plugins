@@ -1,0 +1,6 @@
+# Python dependencies for all plugins in this collection.
+# Pinned to the versions tested on Windows with Python 3.11.3.
+cadquery-ocp-novtk==8.0.1.1.0
+numpy==2.4.4
+scipy==1.17.1
+matplotlib==3.11.2
