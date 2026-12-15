@@ -5,7 +5,9 @@
 
 .DESCRIPTION
     Installs the pinned Python dependencies, then asks the DSH CLI to install
-    and enable the seven public repositories. Restart DSH Desktop when it finishes.
+    and enable the seven public repositories. Dependency lifecycle scripts are
+    skipped: the only one is tesseract.js's optional donation banner.
+    Restart DSH Desktop when it finishes.
 
 .EXAMPLE
     .\install.ps1
@@ -54,7 +56,7 @@ Write-Host "[2/2] Installing and enabling seven plugins in DSH profile '$Profile
 $specs = $repos | ForEach-Object { "github:PAGITYNEMO/$_" }
 $previousErrorAction = $ErrorActionPreference
 $ErrorActionPreference = 'Continue'
-& dsh plugin --profile $Profile add @specs
+& dsh plugin --profile $Profile add --ignore-scripts @specs
 $dshExitCode = $LASTEXITCODE
 $ErrorActionPreference = $previousErrorAction
 if ($dshExitCode -ne 0) {

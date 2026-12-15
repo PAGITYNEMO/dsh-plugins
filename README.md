@@ -41,7 +41,9 @@ cd dsh-plugins
 
 1. `python -m pip install -r requirements.txt`，安装并锁定
    `cadquery-ocp-novtk==8.0.1.1.0`、`numpy==2.4.4`、`scipy==1.17.1`、`matplotlib==3.11.2`；
-2. `dsh plugin --profile desktop add ...`，从 GitHub 安装七个插件并启用它们。
+2. `dsh plugin --profile desktop add --ignore-scripts ...`，从 GitHub 安装七个插件并启用它们。
+   `--ignore-scripts` 只跳过依赖的生命周期脚本；这里被 pnpm 拦下的唯一脚本是
+   `tesseract.js` 可选的 opencollective 捐赠提示，OCR 功能不依赖它。
 
 装完重启 DSH Desktop。打开**插件**页应能看到七个自定义插件均已启用；新会话的
 模型工具应包含上表的七个工具名。若你的 profile 不叫 `desktop`，传 `-Profile <名字>`；
@@ -62,7 +64,10 @@ cd dsh-plugins
    python -m pip install -r requirements.txt
    ```
 
-2. 在 DSH 侧栏打开 **插件 → 添加插件**，逐个输入下表的 GitHub 地址；安装完成后点**立即启用**：
+2. 在 DSH 侧栏打开 **插件 → 添加插件**，逐个输入下表的 GitHub 地址；安装完成后点**立即启用**。
+   如果安装 PDF 阅读器时 DSH 提示 pnpm 拦截了 `tesseract.js@7.0.0` 的构建脚本，可选择
+   **允许这些脚本并重试**（它只是 opencollective 捐赠提示）；也可以改用下方带
+   `--ignore-scripts` 的命令行方式。
 
    | 插件 | 填入“添加插件”的地址 |
    | --- | --- |
@@ -81,7 +86,7 @@ cd dsh-plugins
 
 ```powershell
 python -m pip install -r requirements.txt
-dsh plugin --profile desktop add `
+dsh plugin --profile desktop add --ignore-scripts `
   github:PAGITYNEMO/dsh-ops-surface `
   github:PAGITYNEMO/dsh-pdf-reader `
   github:PAGITYNEMO/dsh-brep `
